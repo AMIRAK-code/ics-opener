@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICS Opener &amp; Calendar</title>
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <div id="globalDropOverlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-box">
+      <div class="drop-overlay-icon">📅</div>
+      <div class="drop-overlay-title">Drop .ics files to open in Calendar</div>
+      <div class="drop-overlay-sub">Supports multiple .ics files at once</div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-left">
+      <div class="app-logo">
+        <img src="../icons/icon-32.png" alt="" />
+        <span>ICS Calendar</span>
+      </div>
+      <div class="nav-controls">
+        <button id="todayBtn" class="btn btn-outline">Today</button>
+        <div class="arrow-group">
+          <button id="prevBtn" class="icon-btn" aria-label="Previous">‹</button>
+          <button id="nextBtn" class="icon-btn" aria-label="Next">›</button>
+        </div>
+        <h1 id="periodTitle" class="period-title"></h1>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search events, locations..." />
+      </div>
+      <div class="view-switcher" role="tablist">
+        <button data-view="month" class="view-tab active">Month</button>
+        <button data-view="week" class="view-tab">Week</button>
+        <button data-view="agenda" class="view-tab">Agenda</button>
+      </div>
+      <button id="pasteModalBtn" class="btn btn-outline">Paste / URL</button>
+      <button id="importBtn" class="btn btn-primary">+ Open .ics</button>
+      <input type="file" id="fileInput" accept=".ics,text/calendar" multiple hidden />
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div id="sidebarDropZone" class="sidebar-dropzone">
+        <div class="drop-icon">📂</div>
+        <div class="drop-text">Drop <strong>.ics</strong> files here</div>
+        <div class="drop-hint">or click to browse</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>Loaded ICS Files</span>
+          <button id="clearAllBtn" class="text-danger-btn" hidden>Clear all</button>
+        </div>
+        <div id="calendarsList" class="calendars-list"></div>
+      </div>
+
+      <div class="sidebar-section sidebar-footer">
+        <div class="section-header"><span>Preferences</span></div>
+        <label class="setting-toggle">
+          <input type="checkbox" id="mondayToggle" checked />
+          <span>Week starts on Monday</span>
+        </label>
+        <label class="setting-toggle">
+          <input type="checkbox" id="interceptToggle" checked />
+          <span>Open .ics web links in Calendar</span>
+        </label>
+      </div>
+    </aside>
+
+    <main id="calendarMain" class="calendar-main"></main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Event Details Modal -->
+  <div id="eventModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalColorDot" class="color-dot-lg"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="closeEventModalBtn" class="close-btn" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <a id="gcalLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Add to Google</a>
+        <a id="outlookLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+        <button id="downloadIcsBtn" class="btn btn-primary">Download .ics</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste ICS / Load URL Modal -->
+  <div id="pasteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Import from URL or Raw ICS</h2>
+        <button id="closePasteModalBtn" class="close-btn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="icsUrlInput">Calendar / .ics URL (optional)</label>
+        <div class="url-row">
+          <input type="url" id="icsUrlInput" class="text-input" placeholder="https://example.com/invite.ics or webcal://..." />
+          <button id="fetchUrlBtn" class="btn btn-primary">Fetch URL</button>
+        </div>
+        <div class="divider-label">or paste raw iCalendar text</div>
+        <textarea id="rawIcsInput" class="textarea-input" rows="8" placeholder="BEGIN:VCALENDAR&#10;VERSION:2.0&#10;BEGIN:VEVENT&#10;..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelPasteBtn" class="btn btn-outline">Cancel</button>
+        <button id="importRawBtn" class="btn btn-primary">Import ICS Text</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ics-parser.js"></script>
+  <script src="storage.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

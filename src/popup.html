@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICS Opener &amp; Calendar</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../icons/icon-32.png" alt="" class="brand-icon" />
+      <span class="brand-title">ICS Calendar</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="openFileBtn" class="btn btn-primary" title="Import .ics file">+ Open .ics</button>
+      <button id="openFullBtn" class="btn btn-ghost" title="Open Full Calendar">Full View ↗</button>
+    </div>
+    <input type="file" id="fileInput" accept=".ics,text/calendar" multiple hidden />
+  </header>
+
+  <div id="dropZone" class="drop-banner">
+    <span>Drop <strong>.ics</strong> files here or click <strong>+ Open .ics</strong></span>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <section class="mini-cal">
+    <div class="cal-nav">
+      <button id="prevMonthBtn" class="icon-btn" aria-label="Previous month">‹</button>
+      <button id="monthLabelBtn" class="month-label" title="Jump to Today"></button>
+      <button id="nextMonthBtn" class="icon-btn" aria-label="Next month">›</button>
+    </div>
+    <div id="weekdaysRow" class="weekdays"></div>
+    <div id="daysGrid" class="days-grid"></div>
+  </section>
+
+  <section class="day-agenda">
+    <div class="agenda-header">
+      <span id="selectedDateLabel"></span>
+      <button id="sampleBtn" class="link-btn" hidden>Load sample .ics</button>
+    </div>
+    <div id="eventsList" class="events-list"></div>
+  </section>
+
+  <script src="ics-parser.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

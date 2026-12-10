@@ -1,0 +1,10 @@
+{
+  "name": "ics-opener",
+  "version": "1.0.0",
+  "description": "Fast .ics file opener and interactive Month, Week, and Agenda calendar Chrome extension (Manifest V3)",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/ics-parser.test.js"
+  },
+  "license": "MIT"
+}
